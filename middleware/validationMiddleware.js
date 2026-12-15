@@ -16,11 +16,6 @@ const registerValidation = [
   body("password")
     .isLength({ min: 8 })
     .withMessage("Password must contain at least 8 characters"),
-
-  body("course")
-    .trim()
-    .notEmpty()
-    .withMessage("Course is required"),
 ];
 
 // Login validation

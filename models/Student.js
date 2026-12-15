@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 
 const studentSchema = new mongoose.Schema(
   {
+    // Student information
     name: {
       type: String,
       required: [true, "Student name is required"],
@@ -41,6 +42,33 @@ const studentSchema = new mongoose.Schema(
       type: String,
       enum: ["student", "admin"],
       default: "student",
+    },
+
+    // Assignment 16: Email verification
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
+
+    verificationToken: {
+      type: String,
+      select: false,
+    },
+
+    verificationTokenExpiry: {
+      type: Date,
+      select: false,
+    },
+
+    // Assignment 16: Password recovery
+    resetPasswordToken: {
+      type: String,
+      select: false,
+    },
+
+    resetPasswordExpiry: {
+      type: Date,
+      select: false,
     },
   },
   {

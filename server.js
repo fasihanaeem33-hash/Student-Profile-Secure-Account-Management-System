@@ -1,3 +1,4 @@
+
 const dns = require("dns");
 
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
@@ -9,16 +10,23 @@ const helmet = require("helmet");
 const cors = require("cors");
 
 const connectDB = require("./config/db");
+
 const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 const adminRoutes = require("./routes/adminRoutes");
+
 const app = express();
 
+// ==========================================
+// CONNECT DATABASE
+// ==========================================
 
-// Connect MongoDB
 connectDB();
 
-// Security middleware
+// ==========================================
+// SECURITY MIDDLEWARE
+// ==========================================
+
 app.use(helmet());
 
 app.use(
@@ -27,14 +35,25 @@ app.use(
   })
 );
 
-// Read JSON data
-app.use(express.json());
+// ==========================================
+// BODY PARSING
+// ==========================================
 
-// Authentication routes
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// ==========================================
+// API ROUTES
+// ==========================================
+
 app.use("/api/auth", authRoutes);
 app.use("/api/student", studentRoutes);
 app.use("/api/admin", adminRoutes);
-// Test route
+
+// ==========================================
+// HOME ROUTE
+// ==========================================
+
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -42,9 +61,26 @@ app.get("/", (req, res) => {
   });
 });
 
-// Handle image upload and other errors
+// ==========================================
+// 404 ROUTE
+// ==========================================
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`,
+  });
+});
+
+// ==========================================
+// ERROR HANDLING
+// ==========================================
+
 app.use((err, req, res, next) => {
+
+  // Multer errors
   if (err.name === "MulterError") {
+
     if (err.code === "LIMIT_FILE_SIZE") {
       return res.status(413).json({
         success: false,
@@ -68,13 +104,16 @@ app.use((err, req, res, next) => {
 
   console.error("Server error:", err.message);
 
-  res.status(500).json({
+  return res.status(500).json({
     success: false,
     message: "Internal server error",
   });
 });
 
-// Start server
+// ==========================================
+// START SERVER
+// ==========================================
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {

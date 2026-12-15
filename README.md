@@ -1,110 +1,63 @@
+# Secure User Account & Password Recovery System
 
-# Student Profile & Secure Account Management System
+## Project Overview
+A secure student account management system built using Node.js, Express.js, MongoDB, Mongoose, Multer, Cloudinary, Nodemailer, bcrypt, and JWT.
 
-A secure backend REST API built using Node.js, Express.js, MongoDB, and Mongoose.
+## Features
+- Student registration
+- Secure password hashing using bcrypt
+- Profile image upload using Cloudinary
+- Email verification with token expiry
+- Login with JWT authentication
+- Forgot password functionality
+- Password reset using secure tokens
+- Password validation
+- Image type and size validation
+- Protection against reset token reuse
+- Prevention of login before email verification
 
-## Technologies Used
-
+## Technologies
 - Node.js
 - Express.js
 - MongoDB Atlas
 - Mongoose
-- bcrypt
-- JSON Web Token (JWT)
 - Multer
 - Cloudinary
 - Nodemailer
-- Helmet
-- CORS
-- Express Rate Limit
-- Express Validator
-
-## Features
-
-- Student registration and login
-- Password hashing using bcrypt
-- JWT authentication (15-minute expiry)
-- Student profile retrieval
-- Profile image upload using Cloudinary
-- Admin role-based access control
-- View all students
-- Delete student accounts
-- Welcome email after registration
-- Login rate limiting
-- Request validation
-- Secure HTTP headers using Helmet
+- bcrypt
+- JSON Web Token
+- Postman
 
 ## Installation
 
-Clone or download this project.
+1. Clone or download the project.
+2. Install dependencies:
 
-Install dependencies:
+   `npm install`
 
-```bash
-npm install
-```
+3. Create a `.env` file using `.env.example`.
+4. Add your own MongoDB, JWT, Cloudinary, and Gmail credentials.
+5. Start the server:
 
-Create a `.env` file in the root folder and configure:
+   `npm run dev`
 
-```env
-PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-JWT_EXPIRES_IN=15m
-
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
-
-ADMIN_NAME=Admin
-ADMIN_EMAIL=your_admin_email
-ADMIN_PASSWORD=your_admin_password
-
-EMAIL_USER=your_gmail_address
-EMAIL_PASS=your_gmail_app_password
-```
-
-Never upload your real `.env` file or credentials to GitHub.
-
-## Create Admin Account
-
-Run:
-
-```bash
-node scripts/createAdmin.js
-```
-
-## Start Development Server
-
-```bash
-npm run dev
-```
-
-Server URL:
-
-http://localhost:5000
+Server URL: `http://localhost:5000`
 
 ## API Endpoints
 
-| Method | Endpoint | Access |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| POST | /api/auth/register | Public |
-| POST | /api/auth/login | Public |
-| GET | /api/student/profile | Student/Admin |
-| PATCH | /api/student/profile-image | Student/Admin |
-| GET | /api/admin/students | Admin |
-| DELETE | /api/admin/students/:id | Admin |
+| POST | /api/auth/register | Register student |
+| GET | /api/auth/verify/:token | Verify email |
+| POST | /api/auth/login | Student login |
+| POST | /api/auth/forgot-password | Request password reset |
+| POST | /api/auth/reset-password/:token | Reset password |
 
 ## Security
-
-- Passwords are hashed using bcrypt.
-- JWT tokens expire after 15 minutes.
-- Login is limited to 5 attempts per 15 minutes.
-- Profile images are limited to 2 MB.
-- Only JPG, JPEG, and PNG images are accepted.
-- Admin routes require admin authorization.
-- Helmet and CORS are enabled.
+Passwords are hashed before saving. Verification and password reset tokens are hashed before database storage and expire after 15 minutes.
 
 ## Testing
+API endpoints and success/failure scenarios were tested using Postman.
 
-API endpoints were tested using Postman, including registration, login, validation, authentication, authorization, image uploads, duplicate registration, and rate limiting.
+## Author
+Student Assignment – Secure User Account & Password Recovery System
